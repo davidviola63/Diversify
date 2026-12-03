@@ -1,10 +1,11 @@
 package it.unisa.diversifybe.Repository;
 
 import it.unisa.diversifybe.Model.Benchmark;
-import it.unisa.diversifybe.Model.DocumentoInformativo;
 import it.unisa.diversifybe.Model.Paese;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import java.util.List;
+import java.util.Optional;
+import org.springframework.data.mongodb.repository.Query;
 
 /**
  * Repository per la gestione delle entità {@link Paese} nel database MongoDB.
@@ -48,7 +49,7 @@ public interface PaeseRepository extends MongoRepository<Paese, String> {
      * @param idCampagna l'ID della campagna di crowdfunding.
      * @return una lista di paesi che includono la campagna di crowdfunding specificata.
      */
-
+    @Query("{ 'campagneCrowdfunding.idCampagna': ?0 }")
     List<Paese> findByCampagneCrowdfundingContains(String idCampagna);
 
     /**
@@ -69,3 +70,5 @@ public interface PaeseRepository extends MongoRepository<Paese, String> {
 
     List<Paese> findByDocumentiInformativi(String documentiInformativi);
 }
+
+

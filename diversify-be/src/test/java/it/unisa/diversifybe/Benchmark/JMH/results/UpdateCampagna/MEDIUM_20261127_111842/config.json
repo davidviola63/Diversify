@@ -1,6 +1,0 @@
-{
-    "Benchmark":  "it.unisa.diversifybe.Benchmark.JMH.UpdateCampagnaTestJMH.updateCampagna",
-    "Parameters":  {
-                       "datasetSize":  "MEDIUM"
-                   }
-}

@@ -46,26 +46,36 @@ public class CampagnaCrowdFundingService {
      * @param idCampagna l'ID della campagna.
      * @return un Optional contenente la campagna se trovata, altrimenti vuoto.
      */
-    public Optional<CampagnaCrowdFunding> getCampagnaByIdCampagna(String idCampagna) {
+
+
+    public Optional<CampagnaCrowdFunding> getCampagnaByIdCampagna(
+            String idCampagna) {
+
         if (idCampagna == null || idCampagna.isBlank()) {
-            throw new IllegalArgumentException("L'ID della campagna non può essere nullo o vuoto.");
+            throw new IllegalArgumentException(
+                    "L'ID della campagna non può essere nullo o vuoto."
+            );
         }
 
-        // Cerca nei documenti della collection Paese
-        List<Paese> paesi = paeseRepository.findAll(); // Assumendo che esista un metodo per ottenere tutti i Paesi
+        List<Paese> paesi =
+                paeseRepository.findByCampagneCrowdfundingContains(idCampagna);
 
         for (Paese paese : paesi) {
             if (paese.getCampagneCrowdfunding() != null) {
-                for (CampagnaCrowdFunding campagna : paese.getCampagneCrowdfunding()) {
+                for (CampagnaCrowdFunding campagna
+                        : paese.getCampagneCrowdfunding()) {
+
                     if (idCampagna.equals(campagna.getIdCampagna())) {
-                        return Optional.of(campagna); // Restituisci la campagna trovata
+                        return Optional.of(campagna);
                     }
                 }
             }
         }
 
-        return Optional.empty(); // Restituisci un Optional vuoto se non trovata
+        return Optional.empty();
     }
+
+
 
 
     /**
