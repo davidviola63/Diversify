@@ -4,10 +4,10 @@ $classpath = "target\test-classes;target\classes;$deps"
 $java = Join-Path $env:JAVA_HOME "bin\java.exe"
 
 # Benchmark da eseguire
-$benchmark = "^it\.unisa\.diversifybe\.Benchmark\.JMH\.UpdateCampagnaTestJMH\.updateCampagna$"
+$benchmark = "^it\.unisa\.diversifybe\.Benchmark\.JMH\.DeleteCampagnaTestJMH\.deleteCampagna$"
 
 # Cartella results, accanto al benchmark Java
-$results = Join-Path (Get-Location).Path "src\test\java\it\unisa\diversifybe\Benchmark\JMH\Results\CampagnaCroudfundingService\UpdateCampagna\BEFORE"
+$results = Join-Path (Get-Location).Path "src\test\java\it\unisa\diversifybe\Benchmark\JMH\Results\CampagnaCroudfundingService\DeleteCampagna\AFTER"
 New-Item -ItemType Directory -Force -Path $results | Out-Null
 
 # Dataset e modalità
@@ -20,7 +20,7 @@ $modes = @(
 
 foreach ($dataset in $datasets) {
     foreach ($m in $modes) {
-	  $state = "PRE"
+	  $state = "POST"
         $file = Join-Path $results "$($state)_$($dataset)_$($m.name).json"
 
         & $java -cp $classpath org.openjdk.jmh.Main $benchmark `

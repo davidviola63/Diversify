@@ -370,36 +370,54 @@ public class CampagnaCrowdFundingService {
      * @throws RuntimeException se la campagna con l'ID specificato non viene trovata.
      */
 
-    public void deleteCampagna(String idCampagna) {
-        if (idCampagna == null || idCampagna.isBlank()) {
-            throw new IllegalArgumentException("L'ID della campagna non può essere nullo o vuoto.");
+   public void deleteCampagna(String idCampagna) {
+
+    // Validazione originale.
+    if (idCampagna == null || idCampagna.isBlank()) {
+
+        throw new IllegalArgumentException(
+                "L'ID della campagna non può essere nullo o vuoto."
+        );
+    }
+
+    // C1, C2, C3:
+    // recupera soltanto i Paesi contenenti la campagna.
+    List<Paese> paesi =
+            paeseRepository.findByCampagneCrowdfundingContains(
+                    idCampagna
+            );
+
+    for (Paese paese : paesi) {
+
+        List<CampagnaCrowdFunding> campagne =
+                paese.getCampagneCrowdfunding();
+
+        if (campagne == null) {
+            continue;
         }
 
-        // Cerca nei documenti della collection Paese
-        List<Paese> paesi = paeseRepository.findAll();
+        // Rimuove tutte le occorrenze dell'ID
+        // all'interno del Paese individuato.
+        boolean campagnaRimossa = campagne.removeIf(
+                campagna ->
+                        idCampagna.equals(campagna.getIdCampagna())
+        );
 
-        boolean campagnaTrovata = false;
+        if (campagnaRimossa) {
 
-        for (Paese paese : paesi) {
-            if (paese.getCampagneCrowdfunding() != null) {
-                List<CampagnaCrowdFunding> campagne = paese.getCampagneCrowdfunding();
+            // Mantiene la semantica originale della persistenza.
+            paeseRepository.save(paese);
 
-                // Rimuovi la campagna con l'ID specificato
-                boolean campagnaRimossa = campagne.removeIf(campagna -> idCampagna.equals(campagna.getIdCampagna()));
-
-                if (campagnaRimossa) {
-                    // Salva il Paese aggiornato
-                    paeseRepository.save(paese);
-                    campagnaTrovata = true;
-                    break; // Esci dal ciclo poiché la campagna è stata trovata e rimossa
-                }
-            }
-        }
-
-        if (!campagnaTrovata) {
-            throw new RuntimeException("Campagna non trovata con ID: " + idCampagna);
+            // C1, C4:
+            // termina immediatamente dopo il salvataggio.
+            return;
         }
     }
 
+    // Gestione originale della campagna non trovata.
+    throw new RuntimeException(
+            "Campagna non trovata con ID: " + idCampagna
+    );
 
+  }
 }
