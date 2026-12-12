@@ -12,7 +12,7 @@ import java.util.List;
  * I metodi personalizzati definiti in questa interfaccia richiedono un'implementazione esplicita.
  */
 
-public interface ForumRepository extends MongoRepository<Forum, String>{
+public interface ForumRepository extends MongoRepository<Forum, String>, ForumRepositoryCustom {
     /**
      * Recupera un forum dal database tramite il suo ID.
      *
@@ -32,5 +32,14 @@ public interface ForumRepository extends MongoRepository<Forum, String>{
     List<Forum> findByPostContaining(Forum post);
 
     List<Forum> findByPaese(String paese);
+
+    /**
+     * Recupera i forum che contengono almeno un post con un commento avente l'ID indicato.
+     * Query derivata sul percorso post.commenti.idCommento.
+     *
+     * @param idCommento l'ID del commento da cercare.
+     * @return la lista dei forum che contengono il commento (vuota se nessuno).
+     */
+    List<Forum> findByPost_Commenti_IdCommento(String idCommento);
 }
 
