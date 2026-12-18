@@ -30,7 +30,7 @@ public class CommentoService {
      * @return Il commento salvato.
      * @throws IllegalArgumentException se l'ID del post o il commento non sono validi.
      */
-    public Commento aggiungiCommentoAPost(String idPost, Commento commento) {
+        public Commento aggiungiCommentoAPost(String idPost, Commento commento) {
         if (idPost == null || idPost.isBlank()) {
             throw new IllegalArgumentException("L'ID del post non può essere nullo o vuoto.");
         }
@@ -55,24 +55,22 @@ public class CommentoService {
         }
         commento.setLike(0);
 
-        List<Forum> forums = forumRepository.findAll();
-        for(Forum forum : forums) {
-            List<Post> posts = forum.getPost();
-            if(posts != null) {
-                for(Post post : posts) {
-                    if(post.getIdPost().equals(idPost)) {
-                        List<Commento> commenti = post.getCommenti();
-                        commenti.add(commento);
-                        post.setCommenti(commenti);
-                        forum.setPost(posts);
-                        forumRepository.save(forum);
-                    }
-                }
-            }
-        }
+        // Ricerca del forum/post e inserimento mirato ($push) in un'unica operazione lato DB:
+        // nessun findAll(), nessuna scansione in memoria, nessun salvataggio dell'intero Forum.
+        // Se il post non esiste, il comportamento resta invariato (nessuna eccezione).
+        forumRepository.pushCommentoAlPost(idPost, commento);
+
         return commento;
     }
 
+    /**
+     * Aggiunge un subcommento a un commento principale.
+     *
+     * @param idCommento  L'ID del commento principale.
+     * @param subcommento Il subcommento da aggiungere.
+     * @return Il subcommento salvato.
+     * @throws IllegalArgumentException se il subcommento è nullo o contiene campi mancanti/non validi.
+     */
     /**
      * Aggiunge un subcommento a un commento principale.
      *
@@ -96,21 +94,31 @@ public class CommentoService {
         // Imposta i dati del subcommento
         subcommento.setDataCreazione(new Date());
 
-        List<Forum> forums = forumRepository.findAll();
-        for(Forum forum : forums) {
+        // Query mirata: solo i Forum che contengono il commento (invece di findAll())
+        List<Forum> forums = forumRepository.findByPost_Commenti_IdCommento(idCommento);
+
+        ricerca:
+        for (Forum forum : forums) {
             List<Post> posts = forum.getPost();
-            if(posts != null) {
-                for(Post post : posts) {
-                    List<Commento> commenti = post.getCommenti();
-                    for(Commento commento : commenti) {
-                        if(commento.getIdCommento()!=null && commento.getIdCommento().equals(idCommento)) {
-                            List<Subcommento> subcommenti = commento.getSubcommenti();
-                            subcommenti.add(subcommento);
+            if (posts == null) {
+                continue;
+            }
+            for (Post post : posts) {
+                List<Commento> commenti = post.getCommenti();
+                if (commenti == null) {
+                    continue;
+                }
+                for (Commento commento : commenti) {
+                    if (idCommento.equals(commento.getIdCommento())) {
+                        List<Subcommento> subcommenti = commento.getSubcommenti();
+                        if (subcommenti == null) {
+                            subcommenti = new ArrayList<>();
                             commento.setSubcommenti(subcommenti);
-                            post.setCommenti(commenti);
-                            forum.setPost(posts);
-                            forumRepository.save(forum);
                         }
+                        subcommenti.add(subcommento);
+                        // Un solo salvataggio, poi interruzione dell'intera ricerca annidata
+                        forumRepository.save(forum);
+                        break ricerca;
                     }
                 }
             }

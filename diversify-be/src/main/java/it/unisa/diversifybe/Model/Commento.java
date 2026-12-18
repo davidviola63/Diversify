@@ -3,6 +3,7 @@ package it.unisa.diversifybe.Model;
 import lombok.*;
 import org.springframework.data.mongodb.core.mapping.Document;
 import java.util.*;
+import org.springframework.data.mongodb.core.index.Indexed;
 
 /**
  * La classe rappresenta un commento all'interno di un post.
@@ -48,7 +49,11 @@ public class Commento {
      */
     private List<Subcommento> subcommenti;
 
-
+    /**
+     * L'identificativo del post a cui il commento è associato.
+     * Questo rappresenta l'ID del post in cui è stato scritto il commento.
+     */
+    @Indexed
     private String idPost;
 
 }

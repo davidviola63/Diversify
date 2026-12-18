@@ -2,6 +2,7 @@ package it.unisa.diversifybe.Model;
 
 import lombok.*;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.CompoundIndex;
 import org.springframework.data.mongodb.core.mapping.Document;
 import java.util.*;
 
@@ -13,6 +14,7 @@ import java.util.*;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@CompoundIndex(name = "idx_post_commenti_idCommento", def = "{'post.commenti.idCommento': 1}")
 @Document(collection = "Forum")
 public class Forum {
     /**
