@@ -1,3 +1,4 @@
+
 package it.unisa.diversifybe.Benchmark.JMH;
 
 import it.unisa.diversifybe.Model.CampagnaCrowdFunding;
@@ -6,22 +7,18 @@ import it.unisa.diversifybe.Repository.CampagnaCrowdFundingRepository;
 import it.unisa.diversifybe.Repository.PaeseRepository;
 import it.unisa.diversifybe.Service.CampagnaCrowdFundingService;
 
-import org.openjdk.jmh.annotations.*;
+import org.mockito.Answers;
 import org.mockito.Mockito;
+import org.openjdk.jmh.annotations.*;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
-// Misura getCampagnaByIdCampagna() invocando il metodo originale del service.
-// Valuta la ricerca in memoria con la campagna collocata in ultima posizione.
-// Dataset deterministici: SMALL (100), MEDIUM (1000), LARGE (5000).
-// Repository simulati con Mockito; overhead del mock incluso, MongoDB escluso.
-
 @State(Scope.Thread)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(TimeUnit.MICROSECONDS)
+@BenchmarkMode({Mode.AverageTime, Mode.Throughput})
+@OutputTimeUnit(TimeUnit.SECONDS)
 @Warmup(iterations = 5, time = 3, timeUnit = TimeUnit.SECONDS)
 @Measurement(iterations = 10, time = 3, timeUnit = TimeUnit.SECONDS)
 @Fork(3)
@@ -33,10 +30,10 @@ public class GetCampagnaByIdCampagnaTestJMH {
 
     private CampagnaCrowdFundingService service;
     private String idCampagna;
+    private CampagnaCrowdFunding campagnaAttesa;
 
     @Setup(Level.Trial)
     public void setup() {
-
         int numeroPaesi;
         int campagnePerPaese;
 
@@ -58,20 +55,10 @@ public class GetCampagnaByIdCampagnaTestJMH {
             );
         }
 
-        PaeseRepository paeseRepository = Mockito.mock(
-                PaeseRepository.class,
-                Mockito.withSettings().stubOnly()
-        );
-
-        CampagnaCrowdFundingRepository campagnaRepository = Mockito.mock(
-                CampagnaCrowdFundingRepository.class,
-                Mockito.withSettings().stubOnly()
-        );
-
+        // Dataset deterministico, comune a BEFORE e AFTER.
         List<Paese> paesi = new ArrayList<>(numeroPaesi);
 
         for (int i = 0; i < numeroPaesi; i++) {
-
             Paese paese = new Paese();
             paese.setIdPaese("paese-" + i);
 
@@ -79,11 +66,12 @@ public class GetCampagnaByIdCampagnaTestJMH {
                     new ArrayList<>(campagnePerPaese);
 
             for (int j = 0; j < campagnePerPaese; j++) {
-
                 CampagnaCrowdFunding campagna =
                         new CampagnaCrowdFunding();
 
-                campagna.setIdCampagna("campagna-" + i + "-" + j);
+                campagna.setIdCampagna(
+                        "campagna-" + i + "-" + j
+                );
 
                 campagne.add(campagna);
             }
@@ -92,33 +80,74 @@ public class GetCampagnaByIdCampagnaTestJMH {
             paesi.add(paese);
         }
 
-        idCampagna = "campagna-"
-                + (numeroPaesi - 1)
-                + "-"
-                + (campagnePerPaese - 1);
+        // Caso peggiore per la ricerca originale:
+        // ultima campagna dell'ultimo Paese.
+        campagnaAttesa = paesi.get(numeroPaesi - 1)
+                .getCampagneCrowdfunding()
+                .get(campagnePerPaese - 1);
 
-        Mockito.when(paeseRepository.findAll())
-                .thenReturn(paesi);
+        idCampagna = campagnaAttesa.getIdCampagna();
+
+        // Paese restituito dalla ricerca mirata (AFTER).
+        Paese paeseCorrispondente = paesi.get(numeroPaesi - 1);
+
+        // Mock compatibile con entrambe le versioni del Service.
+        // BEFORE usa findAll(), AFTER usa findByCampagneCrowdfundingContains().
+        PaeseRepository paeseRepository = Mockito.mock(
+                PaeseRepository.class,
+                Mockito.withSettings().defaultAnswer(invocation -> {
+
+                    String nomeMetodo =
+                            invocation.getMethod().getName();
+
+                    if ("findAll".equals(nomeMetodo)
+                            && invocation.getArguments().length == 0) {
+                        return paesi;
+                    }
+
+                    if ("findByCampagneCrowdfundingContains".equals(nomeMetodo)) {
+                        String idRichiesto =
+                                invocation.getArgument(0, String.class);
+
+                        return idCampagna.equals(idRichiesto)
+                                ? List.of(paeseCorrispondente)
+                                : List.of();
+                    }
+
+                    return Answers.RETURNS_DEFAULTS.answer(invocation);
+                })
+        );
+
+        CampagnaCrowdFundingRepository repository =
+                Mockito.mock(CampagnaCrowdFundingRepository.class);
 
         service = new CampagnaCrowdFundingService(
                 paeseRepository,
-                campagnaRepository
+                repository
         );
 
+        // Controlli funzionali esterni alle misurazioni.
         Optional<CampagnaCrowdFunding> risultato =
                 service.getCampagnaByIdCampagna(idCampagna);
 
         if (risultato.isEmpty()
-                || !idCampagna.equals(risultato.get().getIdCampagna())) {
-
+                || risultato.get() != campagnaAttesa) {
             throw new IllegalStateException(
-                    "Verifica preliminare del benchmark fallita."
+                    "La ricerca della campagna non è corretta."
+            );
+        }
+
+        if (service.getCampagnaByIdCampagna(
+                "campagna-inesistente").isPresent()) {
+            throw new IllegalStateException(
+                    "La ricerca di una campagna assente è errata."
             );
         }
     }
 
     @Benchmark
-    public Optional<CampagnaCrowdFunding> getCampagnaByIdCampagna() {
+    public Optional<CampagnaCrowdFunding>
+    getCampagnaByIdCampagna() {
 
         return service.getCampagnaByIdCampagna(idCampagna);
     }

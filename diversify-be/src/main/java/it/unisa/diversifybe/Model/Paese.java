@@ -2,6 +2,7 @@ package it.unisa.diversifybe.Model;
 
 import lombok.*;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.CompoundIndex;
 import org.springframework.data.mongodb.core.mapping.Document;
 import java.util.List;
 
@@ -14,6 +15,10 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Document(collection = "Paesi")
+@CompoundIndex(
+        name = "idx_campagne_id",
+        def = "{'campagneCrowdfunding.idCampagna': 1}"
+)
 public class Paese {
 
     /**

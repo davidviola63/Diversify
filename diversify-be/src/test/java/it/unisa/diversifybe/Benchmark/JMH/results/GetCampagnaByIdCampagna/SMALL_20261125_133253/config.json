@@ -1,6 +1,0 @@
-{
-    "Benchmark":  "it.unisa.diversifybe.Benchmark.JMH.GetCampagnaByIdCampagnaTestJMH.getCampagnaByIdCampagna",
-    "Parameters":  {
-                       "datasetSize":  "SMALL"
-                   }
-}
