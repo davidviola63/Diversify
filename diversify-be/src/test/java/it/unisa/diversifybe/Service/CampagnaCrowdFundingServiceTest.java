@@ -135,7 +135,7 @@ class CampagnaCrowdFundingServiceTest {
         Paese paese = new Paese("1", "IT", "Italy", List.of(), Collections.singletonList(campagna), List.of(), "link1", List.of());
 
         // Mock del comportamento del repository Paese
-        when(paeseRepository.findAll()).thenReturn(Collections.singletonList(paese));
+        when(paeseRepository.findByCampagneCrowdfundingContains(id)).thenReturn(Collections.singletonList(paese));
 
         System.out.println("Testing getCampagnaByIdCampagna with valid ID...");
         Optional<CampagnaCrowdFunding> result = service.getCampagnaByIdCampagna(id);
@@ -143,7 +143,7 @@ class CampagnaCrowdFundingServiceTest {
         System.out.println("Result: " + result.orElse(null));
         assertTrue(result.isPresent());
         assertEquals(campagna, result.get());
-        verify(paeseRepository, times(1)).findAll(); // Verifica che il metodo findAll sia stato chiamato
+        verify(paeseRepository, times(1)).findByCampagneCrowdfundingContains(id); // Verifica che il metodo findAll sia stato chiamato
     }
 
     @Test
@@ -151,14 +151,14 @@ class CampagnaCrowdFundingServiceTest {
         String id = "1";
 
         // Creazione di un paese con nessuna campagna corrispondente
-        when(paeseRepository.findAll()).thenReturn(Collections.emptyList()); // Nessun paese da restituire
+        when(paeseRepository.findByCampagneCrowdfundingContains(id)).thenReturn(Collections.emptyList()); // Nessun paese da restituire
 
         System.out.println("Testing getCampagnaByIdCampagna with no matching ID...");
         Optional<CampagnaCrowdFunding> result = service.getCampagnaByIdCampagna(id);
 
         System.out.println("Result: " + result.orElse(null));
         assertTrue(result.isEmpty());
-        verify(paeseRepository, times(1)).findAll(); // Verifica che il metodo findAll sia stato chiamato
+        verify(paeseRepository, times(1)).findByCampagneCrowdfundingContains(id); // Verifica che il metodo findAll sia stato chiamato
     }
 
 
@@ -405,7 +405,7 @@ class CampagnaCrowdFundingServiceTest {
                 List.of(), "linkToFlag", List.of());
 
         // Configurazione del mock per paeseRepository
-        when(paeseRepository.findAll()).thenReturn(List.of(paese));
+        when(paeseRepository.findByCampagneCrowdfundingContains(id)).thenReturn(List.of(paese));
         when(paeseRepository.save(paese)).thenReturn(paese);
 
         System.out.println("Testing updateCampagna with valid ID and data...");
@@ -420,7 +420,7 @@ class CampagnaCrowdFundingServiceTest {
         assertEquals(updatedCampagna.getDescrizione(), result.getDescrizione());
         assertEquals(updatedCampagna.getDataPrevistaFine(), result.getDataPrevistaFine());
         assertEquals(updatedCampagna.getPaese(), result.getPaese());
-        verify(paeseRepository, times(1)).findAll();
+        verify(paeseRepository, times(1)).findByCampagneCrowdfundingContains(id);
         verify(paeseRepository, times(1)).save(paese);
     }
 
@@ -483,7 +483,7 @@ class CampagnaCrowdFundingServiceTest {
 
         System.out.println("Exception: " + exception.getMessage());
         assertEquals("Campagna non trovata con ID: nonExistentId", exception.getMessage());
-        verify(paeseRepository, times(1)).findAll();
+        verify(paeseRepository, times(1)).findByCampagneCrowdfundingContains(id);
         verify(paeseRepository, never()).save(any(Paese.class)); // Non dovrebbe salvare nulla
     }
 
@@ -504,7 +504,7 @@ class CampagnaCrowdFundingServiceTest {
                 List.of(), "linkToFlag", List.of());
 
         // Configurazione del mock per il repository
-        when(paeseRepository.findAll()).thenReturn(List.of(paese));
+        when(paeseRepository.findByCampagneCrowdfundingContains(id)).thenReturn(List.of(paese));
         when(paeseRepository.save(paese)).thenReturn(paese); // Configurazione per il metodo `save`
 
         System.out.println("Testing deleteCampagna with existing campagna...");
@@ -513,7 +513,7 @@ class CampagnaCrowdFundingServiceTest {
         assertDoesNotThrow(() -> service.deleteCampagna(id));
 
         // Verifica delle interazioni
-        verify(paeseRepository, times(1)).findAll();
+        verify(paeseRepository, times(1)).findByCampagneCrowdfundingContains(id);
         verify(paeseRepository, times(1)).save(paese); // Il Paese aggiornato deve essere salvato
     }
 

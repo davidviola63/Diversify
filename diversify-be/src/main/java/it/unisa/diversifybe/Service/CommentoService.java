@@ -34,8 +34,17 @@ public class CommentoService {
      * @return Il commento salvato.
      * @throws IllegalArgumentException se l'ID del post o il commento non sono validi.
      */
-    public Commento aggiungiCommentoAPost(final String idPost, final Commento commento) {
-        validaCommento(idPost, commento);
+        public Commento aggiungiCommentoAPost(String idPost, Commento commento) {
+        if (idPost == null || idPost.isBlank()) {
+            throw new IllegalArgumentException("L'ID del post non può essere nullo o vuoto.");
+        }
+        if (commento == null) {
+            throw new IllegalArgumentException("Il commento non può essere nullo.");
+        }
+        if (commento.getIdAutore() == null || commento.getIdAutore().isBlank() ||
+                commento.getContenuto() == null || commento.getContenuto().isBlank()) {
+            throw new IllegalArgumentException("Il commento deve avere un autore e un contenuto valido.");
+        }
 
         if (commento.getIdCommento() == null || commento.getIdCommento().isEmpty()) {
             commento.setIdCommento(UUID.randomUUID().toString());
@@ -52,25 +61,10 @@ public class CommentoService {
 
         commento.setLike(0);
 
-        final List<Forum> forums = forumRepository.findAll();
-
-        for (final Forum forum : forums) {
-            final List<Post> posts = forum.getPost();
-
-            if (posts == null) {
-                continue;
-            }
-
-            for (final Post post : posts) {
-                if (post.getIdPost().equals(idPost)) {
-                    final List<Commento> commenti = post.getCommenti();
-                    commenti.add(commento);
-                    post.setCommenti(commenti);
-                    forum.setPost(posts);
-                    forumRepository.save(forum);
-                }
-            }
-        }
+        // Ricerca del forum/post e inserimento mirato ($push) in un'unica operazione lato DB:
+        // nessun findAll(), nessuna scansione in memoria, nessun salvataggio dell'intero Forum.
+        // Se il post non esiste, il comportamento resta invariato (nessuna eccezione).
+        forumRepository.pushCommentoAlPost(idPost, commento);
 
         return commento;
     }
@@ -98,32 +92,54 @@ public class CommentoService {
      * @return Il subcommento salvato.
      * @throws IllegalArgumentException se il subcommento è nullo o contiene campi mancanti/non validi.
      */
-    public Subcommento aggiungiSubcommentoACommento(final String idCommento, final Subcommento subcommento) {
-        validaSubcommento(idCommento, subcommento);
+    /**
+     * Aggiunge un subcommento a un commento principale.
+     *
+     * @param idCommento  L'ID del commento principale.
+     * @param subcommento Il subcommento da aggiungere.
+     * @return Il subcommento salvato.
+     * @throws IllegalArgumentException se il subcommento è nullo o contiene campi mancanti/non validi.
+     */
+    public Subcommento aggiungiSubcommentoACommento(String idCommento, Subcommento subcommento) {
+        if (idCommento == null || idCommento.isBlank()) {
+            throw new IllegalArgumentException("L'ID del commento non può essere nullo o vuoto.");
+        }
+        if (subcommento == null) {
+            throw new IllegalArgumentException("Il subcommento non può essere nullo.");
+        }
+        if (subcommento.getIdAutore() == null || subcommento.getIdAutore().isBlank() ||
+                subcommento.getContenuto() == null || subcommento.getContenuto().isBlank()) {
+            throw new IllegalArgumentException("Il subcommento deve avere un autore e un contenuto valido.");
+        }
 
         // Imposta i dati del subcommento
         subcommento.setDataCreazione(new Date());
 
-        final List<Forum> forums = forumRepository.findAll();
+        // Query mirata: solo i Forum che contengono il commento (invece di findAll())
+        List<Forum> forums = forumRepository.findByPost_Commenti_IdCommento(idCommento);
 
-        for (final Forum forum : forums) {
-            final List<Post> posts = forum.getPost();
-
+        ricerca:
+        for (Forum forum : forums) {
+            List<Post> posts = forum.getPost();
             if (posts == null) {
                 continue;
             }
-
-            for (final Post post : posts) {
-                final List<Commento> commenti = post.getCommenti();
-
-                for (final Commento commento : commenti) {
-                    if (commento.getIdCommento() != null && commento.getIdCommento().equals(idCommento)) {
-                        final List<Subcommento> subcommenti = commento.getSubcommenti();
+            for (Post post : posts) {
+                List<Commento> commenti = post.getCommenti();
+                if (commenti == null) {
+                    continue;
+                }
+                for (Commento commento : commenti) {
+                    if (idCommento.equals(commento.getIdCommento())) {
+                        List<Subcommento> subcommenti = commento.getSubcommenti();
+                        if (subcommenti == null) {
+                            subcommenti = new ArrayList<>();
+                            commento.setSubcommenti(subcommenti);
+                        }
                         subcommenti.add(subcommento);
-                        commento.setSubcommenti(subcommenti);
-                        post.setCommenti(commenti);
-                        forum.setPost(posts);
+                        // Un solo salvataggio, poi interruzione dell'intera ricerca annidata
                         forumRepository.save(forum);
+                        break ricerca;
                     }
                 }
             }

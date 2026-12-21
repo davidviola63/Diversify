@@ -2,7 +2,9 @@ package it.unisa.diversifybe.Model;
 
 import lombok.*;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.CompoundIndex;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.index.Indexed;
 import java.util.List;
 
 /**
@@ -10,10 +12,16 @@ import java.util.List;
  * come il nome, il forum, le campagne di crowdfunding, i benchmark, i documenti informativi, ecc.
  */
 
+@CompoundIndex(name = "idx_campagne_idCampagna", def = "{'campagneCrowdfunding.idCampagna': 1}")
+@CompoundIndex(name = "idx_benchmark_idBenchmark", def = "{'benchmark.idBenchmark': 1}")
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Document(collection = "Paesi")
+@CompoundIndex(
+        name = "idx_campagne_id",
+        def = "{'campagneCrowdfunding.idCampagna': 1}"
+)
 public class Paese {
 
     /**
@@ -33,7 +41,7 @@ public class Paese {
      * Il nome del paese.
      * Rappresenta il nome ufficiale del paese.
      */
-
+    @Indexed
     private String nome;
 
     /**

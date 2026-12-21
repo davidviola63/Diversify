@@ -11,6 +11,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Objects;
 
 /**
  * Service per la gestione delle campagne di crowdfunding.
@@ -49,23 +50,25 @@ public class CampagnaCrowdFundingService {
      */
     public Optional<CampagnaCrowdFunding> getCampagnaByIdCampagna(final String idCampagna) {
         if (idCampagna == null || idCampagna.isBlank()) {
-            throw new IllegalArgumentException("L'ID della campagna non può essere nullo o vuoto.");
+            throw new IllegalArgumentException(
+                    "L'ID della campagna non può essere nullo o vuoto."
+            );
         }
 
-        // Cerca nei documenti della collection Paese
-        final List<Paese> paesi = paeseRepository.findAll(); // Assumendo che esista un metodo per ottenere tutti i Paesi
+       final List<Paese> paesi =
+                paeseRepository.findByCampagneCrowdfundingContains(idCampagna);
 
         for (final Paese paese : paesi) {
             if (paese.getCampagneCrowdfunding() != null) {
                 for (final CampagnaCrowdFunding campagna : paese.getCampagneCrowdfunding()) {
                     if (idCampagna.equals(campagna.getIdCampagna())) {
-                        return Optional.of(campagna); // Restituisci la campagna trovata
+                        return Optional.of(campagna);
                     }
                 }
             }
         }
 
-        return Optional.empty(); // Restituisci un Optional vuoto se non trovata
+        return Optional.empty();
     }
 
     /**
@@ -186,42 +189,159 @@ public class CampagnaCrowdFundingService {
      */
     public CampagnaCrowdFunding updateCampagna(final String idCampagna, final CampagnaCrowdFunding updatedCampagna) {
         if (idCampagna == null || idCampagna.isBlank()) {
-            throw new IllegalArgumentException("L'ID della campagna non può essere nullo o vuoto.");
+            throw new IllegalArgumentException(
+                    "L'ID della campagna non può essere nullo o vuoto."
+            );
         }
 
-        if (updatedCampagna == null || updatedCampagna.getTitolo() == null || updatedCampagna.getTitolo().isBlank()) {
-            throw new IllegalArgumentException("I dati aggiornati della campagna non possono essere nulli o incompleti.");
+        if (updatedCampagna == null
+                || updatedCampagna.getTitolo() == null
+                || updatedCampagna.getTitolo().isBlank()) {
+
+            throw new IllegalArgumentException(
+                    "I dati aggiornati della campagna non possono essere nulli o incompleti."
+            );
         }
 
-        // Cerca nei documenti della collection Paese
-        final List<Paese> paesi = paeseRepository.findAll();
+        // C1, C2, C3: recupera esclusivamente i Paesi
+        // contenenti la campagna richiesta.
+        List<Paese> paesi =
+                paeseRepository.findByCampagneCrowdfundingContains(
+                        idCampagna
+                );
 
-        for (final Paese paese : paesi) {
-            if (paese.getCampagneCrowdfunding() != null) {
-                for (final CampagnaCrowdFunding campagna : paese.getCampagneCrowdfunding()) {
-                    if (idCampagna.equals(campagna.getIdCampagna())) {
-                        // Aggiorna i dettagli della campagna
-                        campagna.setTitolo(updatedCampagna.getTitolo());
-                        campagna.setDescrizione(updatedCampagna.getDescrizione());
-                        campagna.setCategoria(updatedCampagna.getCategoria());
-                        campagna.setDataInizio(updatedCampagna.getDataInizio());
-                        campagna.setDataPrevistaFine(updatedCampagna.getDataPrevistaFine());
-                        campagna.setSommaDaRaccogliere(updatedCampagna.getSommaDaRaccogliere());
-                        campagna.setSommaRaccolta(updatedCampagna.getSommaRaccolta());
-                        campagna.setStato(updatedCampagna.getStato());
-                        campagna.setLinkDonazione(updatedCampagna.getLinkDonazione());
-                        campagna.setImmagine(updatedCampagna.getImmagine());
-                        campagna.setPaese(updatedCampagna.getPaese());
+        for (Paese paese : paesi) {
 
-                        // Salva il paese aggiornato
-                        paeseRepository.save(paese);
-                        return campagna;
-                    }
+            if (paese.getCampagneCrowdfunding() == null) {
+                continue;
+            }
+
+            for (CampagnaCrowdFunding campagna
+                    : paese.getCampagneCrowdfunding()) {
+
+                if (!idCampagna.equals(campagna.getIdCampagna())) {
+                    continue;
                 }
+
+                // C4: aggiorna esclusivamente gli attributi modificati.
+                boolean modified = false;
+
+                if (!Objects.equals(
+                        campagna.getTitolo(),
+                        updatedCampagna.getTitolo()
+                )) {
+                    campagna.setTitolo(updatedCampagna.getTitolo());
+                    modified = true;
+                }
+
+                if (!Objects.equals(
+                        campagna.getDescrizione(),
+                        updatedCampagna.getDescrizione()
+                )) {
+                    campagna.setDescrizione(
+                            updatedCampagna.getDescrizione()
+                    );
+                    modified = true;
+                }
+
+                if (!Objects.equals(
+                        campagna.getCategoria(),
+                        updatedCampagna.getCategoria()
+                )) {
+                    campagna.setCategoria(
+                            updatedCampagna.getCategoria()
+                    );
+                    modified = true;
+                }
+
+                if (!Objects.equals(
+                        campagna.getDataInizio(),
+                        updatedCampagna.getDataInizio()
+                )) {
+                    campagna.setDataInizio(
+                            updatedCampagna.getDataInizio()
+                    );
+                    modified = true;
+                }
+
+                if (!Objects.equals(
+                        campagna.getDataPrevistaFine(),
+                        updatedCampagna.getDataPrevistaFine()
+                )) {
+                    campagna.setDataPrevistaFine(
+                            updatedCampagna.getDataPrevistaFine()
+                    );
+                    modified = true;
+                }
+
+                if (!Objects.equals(
+                        campagna.getSommaDaRaccogliere(),
+                        updatedCampagna.getSommaDaRaccogliere()
+                )) {
+                    campagna.setSommaDaRaccogliere(
+                            updatedCampagna.getSommaDaRaccogliere()
+                    );
+                    modified = true;
+                }
+
+                if (!Objects.equals(
+                        campagna.getSommaRaccolta(),
+                        updatedCampagna.getSommaRaccolta()
+                )) {
+                    campagna.setSommaRaccolta(
+                            updatedCampagna.getSommaRaccolta()
+                    );
+                    modified = true;
+                }
+
+                if (!Objects.equals(
+                        campagna.getStato(),
+                        updatedCampagna.getStato()
+                )) {
+                    campagna.setStato(updatedCampagna.getStato());
+                    modified = true;
+                }
+
+                if (!Objects.equals(
+                        campagna.getLinkDonazione(),
+                        updatedCampagna.getLinkDonazione()
+                )) {
+                    campagna.setLinkDonazione(
+                            updatedCampagna.getLinkDonazione()
+                    );
+                    modified = true;
+                }
+
+                if (!Objects.equals(
+                        campagna.getImmagine(),
+                        updatedCampagna.getImmagine()
+                )) {
+                    campagna.setImmagine(updatedCampagna.getImmagine());
+                    modified = true;
+                }
+
+                if (!Objects.equals(
+                        campagna.getPaese(),
+                        updatedCampagna.getPaese()
+                )) {
+                    campagna.setPaese(updatedCampagna.getPaese());
+                    modified = true;
+                }
+
+                // C4: evita scritture sul database
+                // quando la campagna non è stata modificata.
+                if (modified) {
+                    paeseRepository.save(paese);
+                }
+
+                return campagna;
             }
         }
 
-        throw new RuntimeException("Campagna non trovata con ID: " + idCampagna);
+        // Gestione originale della campagna non trovata.
+        throw new RuntimeException(
+                "Campagna non trovata con ID: " + idCampagna
+        );
     }
 
     /**
@@ -230,35 +350,55 @@ public class CampagnaCrowdFundingService {
      * @param idCampagna l'ID della campagna da eliminare.
      * @throws RuntimeException se la campagna con l'ID specificato non viene trovata.
      */
-    public void deleteCampagna(final String idCampagna) {
-        if (idCampagna == null || idCampagna.isBlank()) {
-            throw new IllegalArgumentException("L'ID della campagna non può essere nullo o vuoto.");
+
+   public void deleteCampagna(String idCampagna) {
+
+    // Validazione originale.
+    if (idCampagna == null || idCampagna.isBlank()) {
+
+        throw new IllegalArgumentException(
+                "L'ID della campagna non può essere nullo o vuoto."
+        );
+    }
+
+    // C1, C2, C3:
+    // recupera soltanto i Paesi contenenti la campagna.
+    List<Paese> paesi =
+            paeseRepository.findByCampagneCrowdfundingContains(
+                    idCampagna
+            );
+
+    for (Paese paese : paesi) {
+
+        List<CampagnaCrowdFunding> campagne =
+                paese.getCampagneCrowdfunding();
+
+        if (campagne == null) {
+            continue;
         }
 
-        // Cerca nei documenti della collection Paese
-        final List<Paese> paesi = paeseRepository.findAll();
-        boolean campagnaTrovata = false;
+        // Rimuove tutte le occorrenze dell'ID
+        // all'interno del Paese individuato.
+        boolean campagnaRimossa = campagne.removeIf(
+                campagna ->
+                        idCampagna.equals(campagna.getIdCampagna())
+        );
 
-        for (final Paese paese : paesi) {
-            if (paese.getCampagneCrowdfunding() != null) {
-                final List<CampagnaCrowdFunding> campagne = paese.getCampagneCrowdfunding();
+        if (campagnaRimossa) {
 
-                // Rimuovi la campagna con l'ID specificato
-                final boolean campagnaRimossa = campagne.removeIf(
-                        (final CampagnaCrowdFunding campagna) -> idCampagna.equals(campagna.getIdCampagna())
-                );
+            // Mantiene la semantica originale della persistenza.
+            paeseRepository.save(paese);
 
-                if (campagnaRimossa) {
-                    // Salva il Paese aggiornato
-                    paeseRepository.save(paese);
-                    campagnaTrovata = true;
-                    break; // Esci dal ciclo poiché la campagna è stata trovata e rimossa
-                }
-            }
-        }
-
-        if (!campagnaTrovata) {
-            throw new RuntimeException("Campagna non trovata con ID: " + idCampagna);
+            // C1, C4:
+            // termina immediatamente dopo il salvataggio.
+            return;
         }
     }
+
+    // Gestione originale della campagna non trovata.
+    throw new RuntimeException(
+            "Campagna non trovata con ID: " + idCampagna
+    );
+
+  }
 }

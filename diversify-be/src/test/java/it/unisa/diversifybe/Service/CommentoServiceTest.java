@@ -107,38 +107,40 @@ class CommentoServiceTest {
      * Test per aggiungiCommentoAPost
      */
     @Test
-    void aggiungiCommentoAPost_ShouldAddCommentoToPost() {
-        // Inizializza i mock manualmente
+    void aggiungiCommentoAPost_ShouldAddCommentoToPost() throws Exception {
+
         try (AutoCloseable mocks = MockitoAnnotations.openMocks(this)) {
 
-            // Creazione dei dati di test
+            // Arrange
             String idPost = "1";
-            Post post = new Post(idPost, "Titolo", "1", "Contenuto", new Date(), 0, new ArrayList<>(), "forum1");
-            Commento commento = new Commento("1", null, "Testo commento", new Date(), 0, null, idPost);
 
-            // Mock del repository
-            Forum forum = new Forum();
-            forum.setPost(new ArrayList<>());
-            forum.getPost().add(post);
+            Commento commento = new Commento(
+                    "1",
+                    "autore1",
+                    "Testo commento",
+                    new Date(),
+                    0,
+                    null,
+                    idPost
+            );
 
-            // Mock del comportamento del repository
-            when(forumRepository.findAll()).thenReturn(Collections.singletonList(forum));  // Mock del repository Forum
-            when(postRepository.findById(idPost)).thenReturn(Optional.of(post));
-            when(postRepository.save(post)).thenReturn(post);  // Mock per postRepository.save()
-            when(forumRepository.save(forum)).thenReturn(forum);  // Mock per forumRepository.save()
-
-            // Esegui il metodo da testare
+            // Act
             Commento result = service.aggiungiCommentoAPost(idPost, commento);
 
-            // Verifica i risultati
+            // Assert
             assertNotNull(result);
             assertEquals("Testo commento", result.getContenuto());
-            assertEquals(1, post.getCommenti().size());  // Verifica che il commento sia stato aggiunto
+            assertEquals("1", result.getIdAutore());
+            assertEquals("autore1", result.getIdCommento());
+            assertNotNull(result.getDataCreazione());
+            assertNotNull(result.getSubcommenti());
+            assertTrue(result.getSubcommenti().isEmpty());
+            assertEquals(0, result.getLike());
+            assertSame(commento, result);
 
-            // Verifica che forumRepository.save sia stato invocato
-            verify(forumRepository, times(1)).save(forum);
-        } catch (Exception e) {
-            fail("Errore durante l'inizializzazione dei mock: " + e.getMessage());
+            // Verifica dell'aggiornamento mirato sul database
+            verify(forumRepository, times(1))
+                    .pushCommentoAlPost(idPost, commento);
         }
     }
 
@@ -184,8 +186,10 @@ class CommentoServiceTest {
      */
     @Test
     void aggiungiSubcommentoACommento_ShouldAddSubcommentoToCommento() {
+
         // Arrange
         String idCommento = "123";
+
         Subcommento subcommento = new Subcommento();
         subcommento.setIdAutore("autore1");
         subcommento.setContenuto("Questo è un subcommento.");
@@ -193,24 +197,41 @@ class CommentoServiceTest {
         Forum forum = new Forum();
         Post post = new Post();
         Commento commento = new Commento();
+
         commento.setIdCommento(idCommento);
         commento.setSubcommenti(new ArrayList<>());
 
         post.setCommenti(List.of(commento));
         forum.setPost(List.of(post));
-        when(forumRepository.findAll()).thenReturn(List.of(forum));
+
+        // Mock della query mirata
+        when(forumRepository.findByPost_Commenti_IdCommento(idCommento))
+                .thenReturn(List.of(forum));
 
         // Act
-        Subcommento result = service.aggiungiSubcommentoACommento(idCommento, subcommento);
+        Subcommento result = service.aggiungiSubcommentoACommento(
+                idCommento, subcommento
+        );
 
         // Assert
         assertNotNull(result);
         assertEquals("autore1", result.getIdAutore());
         assertEquals("Questo è un subcommento.", result.getContenuto());
         assertNotNull(result.getDataCreazione());
+        assertSame(subcommento, result);
+
+        // Verifica dell'inserimento del subcommento
         assertEquals(1, commento.getSubcommenti().size());
-        assertEquals(subcommento, commento.getSubcommenti().get(0));
+        assertSame(subcommento, commento.getSubcommenti().get(0));
+
+        // Verifica delle interazioni con il repository
+        verify(forumRepository, times(1))
+                .findByPost_Commenti_IdCommento(idCommento);
+
         verify(forumRepository, times(1)).save(forum);
+
+        // Verifica che non venga utilizzata la precedente implementazione
+        verify(forumRepository, never()).findAll();
     }
 
     @Test
