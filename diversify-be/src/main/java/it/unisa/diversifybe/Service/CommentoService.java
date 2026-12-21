@@ -16,11 +16,15 @@ import java.util.*;
 @Service
 public class CommentoService {
 
-    @Autowired
-    private CommentoRepository commentoRepository;
+    private final CommentoRepository commentoRepository;
+    private final ForumRepository forumRepository;
 
     @Autowired
-    private ForumRepository forumRepository;
+    public CommentoService(final CommentoRepository commentoRepository,
+                           final ForumRepository forumRepository) {
+        this.commentoRepository = commentoRepository;
+        this.forumRepository = forumRepository;
+    }
 
     /**
      * Aggiunge un commento a un post specifico.
@@ -50,9 +54,11 @@ public class CommentoService {
         if (commento.getDataCreazione() == null) {
             commento.setDataCreazione(new Date());
         }
+
         if (commento.getSubcommenti() == null) {
             commento.setSubcommenti(new ArrayList<>());
         }
+
         commento.setLike(0);
 
         // Ricerca del forum/post e inserimento mirato ($push) in un'unica operazione lato DB:
@@ -61,6 +67,21 @@ public class CommentoService {
         forumRepository.pushCommentoAlPost(idPost, commento);
 
         return commento;
+    }
+
+    private void validaCommento(final String idPost, final Commento commento) {
+        if (idPost == null || idPost.isBlank()) {
+            throw new IllegalArgumentException("L'ID del post non può essere nullo o vuoto.");
+        }
+
+        if (commento == null) {
+            throw new IllegalArgumentException("Il commento non può essere nullo.");
+        }
+
+        if (commento.getIdAutore() == null || commento.getIdAutore().isBlank() ||
+                commento.getContenuto() == null || commento.getContenuto().isBlank()) {
+            throw new IllegalArgumentException("Il commento deve avere un autore e un contenuto valido.");
+        }
     }
 
     /**
@@ -127,13 +148,28 @@ public class CommentoService {
         return subcommento;
     }
 
+    private void validaSubcommento(final String idCommento, final Subcommento subcommento) {
+        if (idCommento == null || idCommento.isBlank()) {
+            throw new IllegalArgumentException("L'ID del commento non può essere nullo o vuoto.");
+        }
+
+        if (subcommento == null) {
+            throw new IllegalArgumentException("Il subcommento non può essere nullo.");
+        }
+
+        if (subcommento.getIdAutore() == null || subcommento.getIdAutore().isBlank() ||
+                subcommento.getContenuto() == null || subcommento.getContenuto().isBlank()) {
+            throw new IllegalArgumentException("Il subcommento deve avere un autore e un contenuto valido.");
+        }
+    }
+
     /**
      * Recupera tutti i commenti associati a un post.
      *
      * @param idPost L'ID del post.
      * @return La lista dei commenti.
      */
-    public List<Commento> trovaCommentiPerPost(String idPost) {
+    public List<Commento> trovaCommentiPerPost(final String idPost) {
         return commentoRepository.findByIdPost(idPost);
     }
 
@@ -144,8 +180,7 @@ public class CommentoService {
      * @return Un {@link Optional} contenente il commento se trovato,
      * altrimenti un {@link Optional#empty()} se non esiste un commento con l'ID specificato.
      */
-
-    public Optional<Commento> findById(String commentoId) {
+    public Optional<Commento> findById(final String commentoId) {
         return commentoRepository.findById(commentoId);
     }
 
@@ -155,14 +190,13 @@ public class CommentoService {
      * @param commento L'oggetto {@link Commento} da salvare o aggiornare.
      *                 Se il commento esiste già, verrà aggiornato; altrimenti, verrà creato un nuovo record.
      */
-    public void save(Commento commento) {
+    public void save(final Commento commento) {
         commentoRepository.save(commento);
     }
 
-    public List<Subcommento> trovaSubcommentiPerCommento(String idCommento) {
+    public List<Subcommento> trovaSubcommentiPerCommento(final String idCommento) {
         return commentoRepository.findById(idCommento)
                 .map(Commento::getSubcommenti)
                 .orElse(List.of());
     }
-
 }
