@@ -177,7 +177,7 @@ class PaeseServiceTest {
 
     @Test
     void createPaese_ShouldThrowExceptionForDuplicatePaese() {
-        Paese paese =new Paese("1", "IT", "Italy", List.of(), List.of(), List.of(), "link1", List.of());
+        Paese paese = new Paese("1", "IT", "Italy", List.of(), List.of(), List.of(), "link1", List.of());
 
         when(repository.existsById(paese.getIdPaese())).thenReturn(true);
 
@@ -187,6 +187,7 @@ class PaeseServiceTest {
         System.out.println("Exception: " + exception.getMessage());
         verify(repository, never()).save(any(Paese.class));
     }
+
     /**
      * Test per updatePaese.
      */
@@ -278,19 +279,17 @@ class PaeseServiceTest {
         verify(repository, never()).deleteById(anyString());
     }
 
-    /**
-     * Test per findPaesiByCampagna.
-     */
     @Test
     void findPaesiByCampagna_ShouldReturnPaesiList() {
-        // Creazione di un oggetto CampagnaCrowdFunding
-        CampagnaCrowdFunding campagna = new CampagnaCrowdFunding();
 
-        // Impostazione dei valori dei campi
-        campagna.setIdCampagna("campaign001");
+        // Arrange
+        String idCampagna = "campaign001";
+
+        CampagnaCrowdFunding campagna = new CampagnaCrowdFunding();
+        campagna.setIdCampagna(idCampagna);
         campagna.setTitolo("Save the Forests");
         campagna.setCategoria("Environment");
-        campagna.setDescrizione("A campaign to protect and restore forests worldwide.");
+        campagna.setDescrizione("A campaign to protect forests.");
         campagna.setDataInizio(LocalDate.of(2025, 1, 1));
         campagna.setDataPrevistaFine(LocalDate.of(2025, 12, 31));
         campagna.setSommaDaRaccogliere(new BigDecimal("50000"));
@@ -300,89 +299,161 @@ class PaeseServiceTest {
         campagna.setPaese("Italy");
 
         List<Paese> paesi = Arrays.asList(
-                new Paese("1", "IT", "Italy", List.of(), Collections.singletonList(campagna), List.of(), "link1", List.of()),
-                new Paese("2", "FR", "France", List.of(), Collections.singletonList(campagna), List.of(), "link2", List.of())
+                new Paese("1", "IT", "Italy",
+                        List.of(), Collections.singletonList(campagna),
+                        List.of(), "link1", List.of()),
+
+                new Paese("2", "FR", "France",
+                        List.of(), Collections.singletonList(campagna),
+                        List.of(), "link2", List.of())
         );
 
+        when(repository.findByCampagneCrowdfundingIdCampagna(idCampagna))
+                .thenReturn(paesi);
 
-        when(repository.findAll()).thenReturn(paesi);
+        // Act
+        List<Paese> result = service.findPaesiByCampagna(idCampagna);
 
-        System.out.println("Testing findPaesiByCampagna with valid campaign ID and associated countries...");
-        List<Paese> result = service.findPaesiByCampagna(campagna.getIdCampagna());
-
-        System.out.println("Result: " + result);
+        // Assert
+        assertNotNull(result);
         assertEquals(2, result.size());
-        verify(repository, times(1)).findAll();
+        assertEquals(paesi, result);
+
+        // Verify
+        verify(repository, times(1))
+                .findByCampagneCrowdfundingIdCampagna(idCampagna);
+
+        verify(repository, never()).findAll();
     }
 
     @Test
     void findPaesiByCampagna_ShouldReturnEmptyList() {
-        String idCampagna = "campagna1";
-        when(repository.findAll()).thenReturn(Collections.emptyList());
 
-        System.out.println("Testing findPaesiByCampagna with valid campaign ID but no associated countries...");
+        // Arrange
+        String idCampagna = "campagna1";
+
+        when(repository.findByCampagneCrowdfundingIdCampagna(idCampagna))
+                .thenReturn(Collections.emptyList());
+
+        // Act
         List<Paese> result = service.findPaesiByCampagna(idCampagna);
 
-        System.out.println("Result: " + result);
+        // Assert
+        assertNotNull(result);
         assertTrue(result.isEmpty());
-        verify(repository, times(1)).findAll();
+
+        // Verify
+        verify(repository, times(1))
+                .findByCampagneCrowdfundingIdCampagna(idCampagna);
+
+        verify(repository, never()).findAll();
     }
 
     @Test
     void findPaesiByCampagna_ShouldThrowExceptionForInvalidId() {
+
+        // Arrange
         String idCampagna = null;
 
-        System.out.println("Testing findPaesiByCampagna with invalid campaign ID...");
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> service.findPaesiByCampagna(idCampagna));
-
-        System.out.println("Exception: " + exception.getMessage());
-        verify(repository, never()).findAll();
-    }
-
-    /**
-     * Test per findPaesiByBenchmark.
-     */
-    @Test
-    void findPaesiByBenchmark_ShouldReturnPaesiList() {
-        String idBenchmark = "benchmark1";
-        Benchmark benchmark = new Benchmark(idBenchmark, "Economico", "Alta", "Valutazione economica globale");
-
-        List<Paese> paesi = Arrays.asList(
-                new Paese("1", "IT", "Italy", List.of(), List.of(),Collections.singletonList(benchmark), "link1", List.of()),
-                new Paese("2", "FR", "France", List.of(), List.of(), Collections.singletonList(benchmark), "link2", List.of())
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> service.findPaesiByCampagna(idCampagna)
         );
 
-        when(repository.findAll()).thenReturn(paesi);
+        assertEquals(
+                "L'ID della campagna non può essere nullo o vuoto.",
+                exception.getMessage()
+        );
 
-        System.out.println("Testing findPaesiByBenchmark with valid benchmark ID and associated countries...");
+        // Verify
+        verifyNoInteractions(repository);
+    }
+
+    @Test
+    void findPaesiByBenchmark_ShouldReturnPaesiList() {
+
+        // Arrange
+        String idBenchmark = "benchmark1";
+
+        Benchmark benchmark = new Benchmark(
+                idBenchmark,
+                "Economico",
+                "Alta",
+                "Valutazione economica globale"
+        );
+
+        List<Paese> paesi = Arrays.asList(
+                new Paese("1", "IT", "Italy",
+                        List.of(), List.of(),
+                        Collections.singletonList(benchmark),
+                        "link1", List.of()),
+
+                new Paese("2", "FR", "France",
+                        List.of(), List.of(),
+                        Collections.singletonList(benchmark),
+                        "link2", List.of())
+        );
+
+        when(repository.findByBenchmarkIdBenchmark(idBenchmark))
+                .thenReturn(paesi);
+
+        // Act
         List<Paese> result = service.findPaesiByBenchmark(idBenchmark);
 
-        System.out.println("Result: " + result);
+        // Assert
+        assertNotNull(result);
         assertEquals(2, result.size());
-        verify(repository, times(1)).findAll();
+        assertEquals(paesi, result);
+
+        // Verify
+        verify(repository, times(1))
+                .findByBenchmarkIdBenchmark(idBenchmark);
+
+        verify(repository, never()).findAll();
     }
 
     @Test
     void findPaesiByBenchmark_ShouldReturnEmptyList() {
-        String idBenchmark = "benchmark1";
-        when(repository.findAll()).thenReturn(Collections.emptyList());
 
-        System.out.println("Testing findPaesiByBenchmark with valid benchmark ID but no associated countries...");
+        // Arrange
+        String idBenchmark = "benchmark1";
+
+        when(repository.findByBenchmarkIdBenchmark(idBenchmark))
+                .thenReturn(Collections.emptyList());
+
+        // Act
         List<Paese> result = service.findPaesiByBenchmark(idBenchmark);
 
-        System.out.println("Result: " + result);
+        // Assert
+        assertNotNull(result);
         assertTrue(result.isEmpty());
-        verify(repository, times(1)).findAll();
+
+        // Verify
+        verify(repository, times(1))
+                .findByBenchmarkIdBenchmark(idBenchmark);
+
+        verify(repository, never()).findAll();
     }
 
     @Test
     void findPaesiByBenchmark_ShouldThrowExceptionForInvalidId() {
+
+        // Arrange
         String idBenchmark = null;
 
-        System.out.println("Testing findPaesiByBenchmark with invalid benchmark ID...");
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> service.findPaesiByBenchmark(idBenchmark));
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> service.findPaesiByBenchmark(idBenchmark)
+        );
 
-        System.out.println("Exception: " + exception.getMessage());
-        verify(repository, never()).findAll();
+        assertEquals(
+                "L'ID del benchmark non può essere nullo o vuoto.",
+                exception.getMessage()
+        );
+
+        // Verify
+        verifyNoInteractions(repository);
     }
 }

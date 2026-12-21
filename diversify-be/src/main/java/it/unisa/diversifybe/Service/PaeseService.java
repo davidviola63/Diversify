@@ -133,11 +133,7 @@ public class PaeseService {
             throw new IllegalArgumentException("L'ID della campagna non può essere nullo o vuoto.");
         }
 
-        return paeseRepository.findAll().stream()
-                .filter(p -> p.getCampagneCrowdfunding() != null &&
-                        p.getCampagneCrowdfunding().stream()
-                                .anyMatch(campagna -> idCampagna.equals(campagna.getIdCampagna())))
-                .collect(Collectors.toList());
+        return paeseRepository.findByCampagneCrowdfundingIdCampagna(idCampagna);
     }
 
     /**
@@ -153,11 +149,7 @@ public class PaeseService {
         if (idBenchmark == null || idBenchmark.isBlank()) {
             throw new IllegalArgumentException("L'ID del benchmark non può essere nullo o vuoto.");
         }
-        return paeseRepository.findAll().stream()
-                .filter(p -> p.getBenchmark() != null &&
-                        p.getBenchmark().stream()
-                                .anyMatch(b -> b.getIdBenchmark().equals(idBenchmark))) // Confronta con gli ID dei benchmark
-                .collect(Collectors.toList());
+        return paeseRepository.findByBenchmarkIdBenchmark(idBenchmark);
     }
 
     public Paese updateBenchmarkByPaese(String nomePaese, List<Benchmark> benchmark) {
@@ -169,15 +161,17 @@ public class PaeseService {
         }
 
         List<Paese> paesi = paeseRepository.findByNome(nomePaese);
-        Paese updated = new Paese();
-        if (!paesi.isEmpty()) {
-            for (Paese paese : paesi) {
-                paese.setBenchmark(benchmark); // Imposta i nuovi benchmark
-                updated = paeseRepository.save(paese); // Salva le modifiche
-            }
-            return updated; // Restituisce la lista di Paesi aggiornati
+        if (paesi.isEmpty()) {
+            return null;
         }
-        return null;
+
+        // Una sola scrittura mirata sul campo benchmark, al posto di un save() completo per ogni paese
+        paeseRepository.updateBenchmarkByNome(nomePaese, benchmark);
+
+        // Il metodo restituiva l'ultimo paese salvato: si aggiorna in memoria solo quello restituito
+        Paese updated = paesi.get(paesi.size() - 1);
+        updated.setBenchmark(benchmark);
+        return updated;
     }
 
 }
