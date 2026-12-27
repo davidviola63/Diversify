@@ -25,7 +25,6 @@ import org.openjdk.jmh.annotations.Threads;
 import org.openjdk.jmh.annotations.Level;
 import org.openjdk.jmh.annotations.Warmup;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -155,9 +154,10 @@ public class AggiungiSubcommentoACommentoTestJMH {
         CommentoRepository commentoRepository = Mockito.mock(CommentoRepository.class,
                 Mockito.withSettings().stubOnly());
 
-        service = new CommentoService();
-        inject(service, "forumRepository", forumRepository);
-        inject(service, "commentoRepository", commentoRepository);
+        service = new CommentoService(
+                commentoRepository,
+                forumRepository
+        );
 
         // Verifica di correttezza FUORI dal codice temporizzato
         saveCalls = 0;
@@ -215,11 +215,6 @@ public class AggiungiSubcommentoACommentoTestJMH {
         }
     }
 
-    private static void inject(Object target, String fieldName, Object value) throws Exception {
-        Field field = target.getClass().getDeclaredField(fieldName);
-        field.setAccessible(true);
-        field.set(target, value);
-    }
 
     @Benchmark
     public Subcommento aggiungiSubcommentoACommento() {

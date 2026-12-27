@@ -19,7 +19,6 @@ import org.openjdk.jmh.annotations.State;
 import org.openjdk.jmh.annotations.Threads;
 import org.openjdk.jmh.annotations.Warmup;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
@@ -78,11 +77,10 @@ public class TrovaCommentiPerPostTestJMH {
         Mockito.when(commentoRepository.findByIdPost(Mockito.argThat(id -> !ID_POST.equals(id))))
                 .thenReturn(Collections.emptyList());
 
-        // Il Service usa @Autowired sui campi: iniezione via reflection (nessun contesto Spring)
-        service = new CommentoService();
-        inject(service, "commentoRepository", commentoRepository);
-        inject(service, "forumRepository", forumRepository);
-
+        service = new CommentoService(
+                commentoRepository,
+                forumRepository
+        );
         // Verifica di correttezza fuori dalla misurazione
         List<Commento> check = service.trovaCommentiPerPost(ID_POST);
         if (check == null || check.size() != size || !check.equals(expected)) {
@@ -99,9 +97,5 @@ public class TrovaCommentiPerPostTestJMH {
         return service.trovaCommentiPerPost(ID_POST);
     }
 
-    private static void inject(Object target, String fieldName, Object value) throws Exception {
-        Field f = target.getClass().getDeclaredField(fieldName);
-        f.setAccessible(true);
-        f.set(target, value);
-    }
+
 }

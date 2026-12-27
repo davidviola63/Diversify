@@ -21,7 +21,6 @@ import org.openjdk.jmh.annotations.State;
 import org.openjdk.jmh.annotations.TearDown;
 import org.openjdk.jmh.annotations.Threads;
 import org.openjdk.jmh.annotations.Warmup;
-import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -141,8 +140,7 @@ public class FindPaesiByCampagnaTestJMH {
                 PaeseRepository.class,
                 Mockito.withSettings().stubOnly().defaultAnswer(new RepositoryAnswer(all, matching)));
 
-        service = new PaeseService();
-        ReflectionTestUtils.setField(service, "paeseRepository", repository);
+        service = new PaeseService(repository);
 
         // Verifica di correttezza FUORI dal codice temporizzato
         List<Paese> actual = service.findPaesiByCampagna(idCampagna);

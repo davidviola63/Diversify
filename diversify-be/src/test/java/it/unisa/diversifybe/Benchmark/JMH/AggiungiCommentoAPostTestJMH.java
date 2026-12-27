@@ -11,7 +11,6 @@ import org.mockito.Mockito;
 import org.mockito.invocation.InvocationOnMock;
 import org.openjdk.jmh.annotations.*;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -62,9 +61,10 @@ public class AggiungiCommentoAPostTestJMH {
         ForumRepository forumRepository = Mockito.mock(ForumRepository.class,
                 Mockito.withSettings().stubOnly().defaultAnswer(this::answerForum));
 
-        service = new CommentoService();
-        inject(service, "commentoRepository", commentoRepository);
-        inject(service, "forumRepository", forumRepository);
+        service = new CommentoService(
+                commentoRepository,
+                forumRepository
+        );
 
         validate();
     }
@@ -210,9 +210,4 @@ public class AggiungiCommentoAPostTestJMH {
         }
     }
 
-    private static void inject(Object target, String fieldName, Object value) throws Exception {
-        Field field = target.getClass().getDeclaredField(fieldName);
-        field.setAccessible(true);
-        field.set(target, value);
-    }
 }

@@ -20,7 +20,7 @@ import org.openjdk.jmh.annotations.State;
 import org.openjdk.jmh.annotations.TearDown;
 import org.openjdk.jmh.annotations.Threads;
 import org.openjdk.jmh.annotations.Warmup;
-import org.springframework.test.util.ReflectionTestUtils;
+
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -127,8 +127,7 @@ public class UpdateBenchmarkByPaeseTestJMH {
         PaeseRepository repository = Mockito.mock(
                 PaeseRepository.class,
                 Mockito.withSettings().stubOnly().defaultAnswer(answer));
-        PaeseService s = new PaeseService();
-        ReflectionTestUtils.setField(s, "paeseRepository", repository);
+        PaeseService s = new PaeseService(repository);
         return s;
     }
 
