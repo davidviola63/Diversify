@@ -1,0 +1,79 @@
+2026-12-28 13:01:30,402 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-28 13:01:30,447 INFO o.a.j.JMeter: Loading user properties from: C:\Program Files\apache-jmeter-5.6.3\bin\user.properties
+2026-12-28 13:01:30,449 INFO o.a.j.JMeter: Loading system properties from: C:\Program Files\apache-jmeter-5.6.3\bin\system.properties
+2026-12-28 13:01:30,451 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.output_format=csv
+2026-12-28 13:01:30,451 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.print_field_names=true
+2026-12-28 13:01:30,451 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.successful=true
+2026-12-28 13:01:30,451 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.response_code=true
+2026-12-28 13:01:30,482 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-28 13:01:30,482 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-28 13:01:30,482 INFO o.a.j.JMeter: java.version=21.0.13.1
+2026-12-28 13:01:30,482 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-28 13:01:30,482 INFO o.a.j.JMeter: os.name=Windows 11
+2026-12-28 13:01:30,484 INFO o.a.j.JMeter: os.arch=amd64
+2026-12-28 13:01:30,484 INFO o.a.j.JMeter: os.version=10.0
+2026-12-28 13:01:30,484 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-28 13:01:30,484 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-28 13:01:30,484 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-12-28 13:01:30,484 INFO o.a.j.JMeter: Available Processors =2
+2026-12-28 13:01:30,502 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-28 13:01:30,502 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-28 13:01:30,504 INFO o.a.j.JMeter: JMeterHome=C:\Program Files\apache-jmeter-5.6.3
+2026-12-28 13:01:30,504 INFO o.a.j.JMeter: user.dir  =C:\Users\Davide\OneDrive\Desktop\Diversify
+2026-12-28 13:01:30,504 INFO o.a.j.JMeter: PWD       =C:\Users\Davide\OneDrive\Desktop\Diversify
+2026-12-28 13:01:30,506 INFO o.a.j.JMeter: IP: 172.21.64.1 Name: DESKTOP-JSFTFCE FullName: DESKTOP-JSFTFCE
+2026-12-28 13:01:30,534 INFO o.a.j.s.FileServer: Default base='C:\Users\Davide\OneDrive\Desktop\Diversify'
+2026-12-28 13:01:30,536 INFO o.a.j.s.FileServer: Set new base='C:\Users\Davide\AppData\Local\Temp'
+2026-12-28 13:01:30,978 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-28 13:01:31,048 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-28 13:01:31,056 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-28 13:01:31,063 INFO o.a.j.s.SaveService: Loading file: C:\Users\Davide\AppData\Local\Temp\Diversify_b269df70d16b4a0faee2864f946170bc.jmx
+2026-12-28 13:01:31,175 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-28 13:01:31,175 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-28 13:01:31,175 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-28 13:01:31,175 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-28 13:01:31,175 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-28 13:01:31,175 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-28 13:01:31,312 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-28 13:01:31,390 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-28 13:01:31,400 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-28 13:01:31,400 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-28 13:01:31,422 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-28 13:01:31,422 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-28 13:01:31,601 INFO o.a.j.JMeter: Running test (1798459291601)
+2026-12-28 13:01:31,641 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : CROWDFUNDING - STRESS TEST
+2026-12-28 13:01:31,643 INFO o.a.j.e.StandardJMeterEngine: Starting 8 threads for group CROWDFUNDING - STRESS TEST.
+2026-12-28 13:01:31,643 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-28 13:01:31,643 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=8 ramp-up=40 delayedStart=false
+2026-12-28 13:01:31,661 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-28 13:01:31,661 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-28 13:01:31,670 INFO o.a.j.t.JMeterThread: Thread started: CROWDFUNDING - STRESS TEST 1-1
+2026-12-28 13:01:34,637 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = DESKTOP-JSFTFCE
+2026-12-28 13:01:34,648 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-28 13:01:34,656 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-28 13:01:34,656 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-28 13:01:34,656 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-28 13:01:34,656 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-28 13:01:35,272 INFO o.a.j.r.Summariser: summary +      1 in 00:00:04 =    0.3/s Avg:   468 Min:   468 Max:   468 Err:     0 (0.00%) Active: 1 Started: 1 Finished: 0
+2026-12-28 13:01:36,667 INFO o.a.j.t.JMeterThread: Thread started: CROWDFUNDING - STRESS TEST 1-2
+2026-12-28 13:01:41,663 INFO o.a.j.t.JMeterThread: Thread started: CROWDFUNDING - STRESS TEST 1-3
+2026-12-28 13:01:46,662 INFO o.a.j.t.JMeterThread: Thread started: CROWDFUNDING - STRESS TEST 1-4
+2026-12-28 13:01:51,663 INFO o.a.j.t.JMeterThread: Thread started: CROWDFUNDING - STRESS TEST 1-5
+2026-12-28 13:01:56,658 INFO o.a.j.t.JMeterThread: Thread started: CROWDFUNDING - STRESS TEST 1-6
+2026-12-28 13:02:00,693 INFO o.a.j.r.Summariser: summary +     35 in 00:00:25 =    1.4/s Avg:   108 Min:    54 Max:   302 Err:     0 (0.00%) Active: 6 Started: 6 Finished: 0
+2026-12-28 13:02:00,694 INFO o.a.j.r.Summariser: summary =     36 in 00:00:29 =    1.2/s Avg:   118 Min:    54 Max:   468 Err:     0 (0.00%)
+2026-12-28 13:02:01,658 INFO o.a.j.t.JMeterThread: Thread started: CROWDFUNDING - STRESS TEST 1-7
+2026-12-28 13:02:06,663 INFO o.a.j.t.JMeterThread: Thread started: CROWDFUNDING - STRESS TEST 1-8
+2026-12-28 13:02:29,302 INFO o.a.j.t.JMeterThread: Thread finished: CROWDFUNDING - STRESS TEST 1-2
+2026-12-28 13:02:29,367 INFO o.a.j.t.JMeterThread: Thread finished: CROWDFUNDING - STRESS TEST 1-6
+2026-12-28 13:02:29,951 INFO o.a.j.t.JMeterThread: Thread finished: CROWDFUNDING - STRESS TEST 1-4
+2026-12-28 13:02:30,118 INFO o.a.j.r.Summariser: summary +     87 in 00:00:29 =    3.0/s Avg:    84 Min:    51 Max:   299 Err:     0 (0.00%) Active: 5 Started: 8 Finished: 3
+2026-12-28 13:02:30,119 INFO o.a.j.r.Summariser: summary =    123 in 00:00:59 =    2.1/s Avg:    94 Min:    51 Max:   468 Err:     0 (0.00%)
+2026-12-28 13:02:30,120 INFO o.a.j.t.JMeterThread: Thread finished: CROWDFUNDING - STRESS TEST 1-3
+2026-12-28 13:02:30,561 INFO o.a.j.t.JMeterThread: Thread finished: CROWDFUNDING - STRESS TEST 1-7
+2026-12-28 13:02:30,662 INFO o.a.j.t.JMeterThread: Thread finished: CROWDFUNDING - STRESS TEST 1-8
+2026-12-28 13:02:31,093 INFO o.a.j.t.JMeterThread: Thread finished: CROWDFUNDING - STRESS TEST 1-1
+2026-12-28 13:02:31,636 INFO o.a.j.t.JMeterThread: Thread finished: CROWDFUNDING - STRESS TEST 1-5
+2026-12-28 13:02:31,638 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-28 13:02:31,640 INFO o.a.j.r.Summariser: summary +      4 in 00:00:02 =    2.6/s Avg:    61 Min:    52 Max:    74 Err:     0 (0.00%) Active: 0 Started: 8 Finished: 8
+2026-12-28 13:02:31,641 INFO o.a.j.r.Summariser: summary =    127 in 00:01:00 =    2.1/s Avg:    93 Min:    51 Max:   468 Err:     0 (0.00%)

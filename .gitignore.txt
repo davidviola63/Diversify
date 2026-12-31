@@ -1,0 +1,33 @@
+# IDE
+.idea/
+*.iml
+
+# File di sistema
+.DS_Store
+Thumbs.db
+
+# SonarQube
+.scannerwork/
+
+# Configurazioni riservate
+.env
+.env.*
+!.env.example
+
+# Backup
+*.bak
+docker-compose.backup.yml
+
+# Database
+diversify-db/diversifydb.Utenti.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build
+target/
+node_modules/
+dist/
