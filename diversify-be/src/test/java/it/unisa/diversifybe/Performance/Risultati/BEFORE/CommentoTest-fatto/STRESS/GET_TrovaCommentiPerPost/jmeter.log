@@ -1,0 +1,77 @@
+2026-12-30 09:35:10,431 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-30 09:35:10,474 INFO o.a.j.JMeter: Loading user properties from: C:\Program Files\apache-jmeter-5.6.3\bin\user.properties
+2026-12-30 09:35:10,476 INFO o.a.j.JMeter: Loading system properties from: C:\Program Files\apache-jmeter-5.6.3\bin\system.properties
+2026-12-30 09:35:10,478 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.output_format=csv
+2026-12-30 09:35:10,478 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.print_field_names=true
+2026-12-30 09:35:10,478 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.successful=true
+2026-12-30 09:35:10,478 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.response_code=true
+2026-12-30 09:35:10,508 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-30 09:35:10,508 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-30 09:35:10,508 INFO o.a.j.JMeter: java.version=21.0.13.1
+2026-12-30 09:35:10,508 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-30 09:35:10,508 INFO o.a.j.JMeter: os.name=Windows 11
+2026-12-30 09:35:10,508 INFO o.a.j.JMeter: os.arch=amd64
+2026-12-30 09:35:10,508 INFO o.a.j.JMeter: os.version=10.0
+2026-12-30 09:35:10,508 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-30 09:35:10,510 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-30 09:35:10,510 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-12-30 09:35:10,510 INFO o.a.j.JMeter: Available Processors =2
+2026-12-30 09:35:10,527 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-30 09:35:10,527 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-30 09:35:10,527 INFO o.a.j.JMeter: JMeterHome=C:\Program Files\apache-jmeter-5.6.3
+2026-12-30 09:35:10,527 INFO o.a.j.JMeter: user.dir  =C:\Windows\System32
+2026-12-30 09:35:10,529 INFO o.a.j.JMeter: PWD       =C:\Windows\System32
+2026-12-30 09:35:15,553 INFO o.a.j.JMeter: IP: 172.21.64.1 Name: DESKTOP-JSFTFCE FullName: DESKTOP-JSFTFCE
+2026-12-30 09:35:15,582 INFO o.a.j.s.FileServer: Default base='C:\Windows\System32'
+2026-12-30 09:35:15,586 INFO o.a.j.s.FileServer: Set new base='C:\Users\Davide\AppData\Local\Temp'
+2026-12-30 09:35:16,041 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-30 09:35:16,129 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-30 09:35:16,134 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-30 09:35:16,141 INFO o.a.j.s.SaveService: Loading file: C:\Users\Davide\AppData\Local\Temp\Diversify_a66c02a49fe842838f1dff1b4f1cadbf.jmx
+2026-12-30 09:35:16,255 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-30 09:35:16,255 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-30 09:35:16,255 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-30 09:35:16,255 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-30 09:35:16,255 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-30 09:35:16,255 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-30 09:35:16,451 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-30 09:35:16,524 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-30 09:35:16,524 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-30 09:35:16,524 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-30 09:35:16,547 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-30 09:35:16,555 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-30 09:35:16,760 INFO o.a.j.JMeter: Running test (1798619716760)
+2026-12-30 09:35:16,808 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : COMMENTO - STRESS TEST
+2026-12-30 09:35:16,808 INFO o.a.j.e.StandardJMeterEngine: Starting 8 threads for group COMMENTO - STRESS TEST.
+2026-12-30 09:35:16,808 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-30 09:35:16,808 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=8 ramp-up=40 delayedStart=false
+2026-12-30 09:35:16,826 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-30 09:35:16,826 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-30 09:35:16,836 INFO o.a.j.t.JMeterThread: Thread started: COMMENTO - STRESS TEST 1-1
+2026-12-30 09:35:18,890 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = DESKTOP-JSFTFCE
+2026-12-30 09:35:18,903 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-30 09:35:18,903 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-30 09:35:18,903 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-30 09:35:18,903 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-30 09:35:18,903 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-30 09:35:21,831 INFO o.a.j.t.JMeterThread: Thread started: COMMENTO - STRESS TEST 1-2
+2026-12-30 09:35:26,829 INFO o.a.j.t.JMeterThread: Thread started: COMMENTO - STRESS TEST 1-3
+2026-12-30 09:35:30,849 INFO o.a.j.r.Summariser: summary +     10 in 00:00:14 =    0.7/s Avg:    97 Min:    66 Max:   246 Err:     0 (0.00%) Active: 3 Started: 3 Finished: 0
+2026-12-30 09:35:31,823 INFO o.a.j.t.JMeterThread: Thread started: COMMENTO - STRESS TEST 1-4
+2026-12-30 09:35:36,823 INFO o.a.j.t.JMeterThread: Thread started: COMMENTO - STRESS TEST 1-5
+2026-12-30 09:35:41,824 INFO o.a.j.t.JMeterThread: Thread started: COMMENTO - STRESS TEST 1-6
+2026-12-30 09:35:46,822 INFO o.a.j.t.JMeterThread: Thread started: COMMENTO - STRESS TEST 1-7
+2026-12-30 09:35:51,822 INFO o.a.j.t.JMeterThread: Thread started: COMMENTO - STRESS TEST 1-8
+2026-12-30 09:36:00,293 INFO o.a.j.r.Summariser: summary +     67 in 00:00:29 =    2.3/s Avg:   112 Min:    61 Max:   390 Err:     0 (0.00%) Active: 8 Started: 8 Finished: 0
+2026-12-30 09:36:00,294 INFO o.a.j.r.Summariser: summary =     77 in 00:00:44 =    1.8/s Avg:   110 Min:    61 Max:   390 Err:     0 (0.00%)
+2026-12-30 09:36:14,971 INFO o.a.j.t.JMeterThread: Thread finished: COMMENTO - STRESS TEST 1-7
+2026-12-30 09:36:15,214 INFO o.a.j.t.JMeterThread: Thread finished: COMMENTO - STRESS TEST 1-8
+2026-12-30 09:36:15,250 INFO o.a.j.t.JMeterThread: Thread finished: COMMENTO - STRESS TEST 1-5
+2026-12-30 09:36:15,431 INFO o.a.j.t.JMeterThread: Thread finished: COMMENTO - STRESS TEST 1-3
+2026-12-30 09:36:15,456 INFO o.a.j.t.JMeterThread: Thread finished: COMMENTO - STRESS TEST 1-4
+2026-12-30 09:36:15,472 INFO o.a.j.t.JMeterThread: Thread finished: COMMENTO - STRESS TEST 1-2
+2026-12-30 09:36:15,965 INFO o.a.j.t.JMeterThread: Thread finished: COMMENTO - STRESS TEST 1-1
+2026-12-30 09:36:16,023 INFO o.a.j.t.JMeterThread: Thread finished: COMMENTO - STRESS TEST 1-6
+2026-12-30 09:36:16,026 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-30 09:36:16,027 INFO o.a.j.r.Summariser: summary +     52 in 00:00:16 =    3.3/s Avg:    90 Min:    59 Max:   214 Err:     0 (0.00%) Active: 0 Started: 8 Finished: 8
+2026-12-30 09:36:16,027 INFO o.a.j.r.Summariser: summary =    129 in 00:00:59 =    2.2/s Avg:   102 Min:    59 Max:   390 Err:     0 (0.00%)

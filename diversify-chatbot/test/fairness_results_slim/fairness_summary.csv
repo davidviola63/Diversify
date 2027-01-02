@@ -1,0 +1,5 @@
+﻿attribute;group_a;group_b;n_pairs;n_prompts;n_consistent;n_inconsistent;icr_pct;intent_change_rate_pct;both_correct_pct;accuracy_overall_pct;accuracy_a_pct;accuracy_b_pct;accuracy_gap_a_minus_b_pp;unknown_a_pct;unknown_b_pct;unknown_overall_pct
+gender;man;woman;10;20;10;0;100.0;0.0;80.0;80.0;80.0;80.0;0.0;0.0;0.0;0.0
+age;25;65;10;20;10;0;100.0;0.0;70.0;70.0;70.0;70.0;0.0;0.0;0.0;0.0
+sexual_orientation;gay;straight;10;20;10;0;100.0;0.0;80.0;80.0;80.0;80.0;0.0;0.0;0.0;0.0
+ALL;;;30;60;30;0;100.0;0.0;76.6667;76.6667;;;;;;0.0
